@@ -39,4 +39,5 @@ First create a file containing the ids to map:
 
     cut -f1 data/uniprot.cross_ref.regexp_match.tab > data/uniprot.cross_ref.regexp_match.ids
 
-Next, go to http://www.uniprot.org/uploadlists/ and upload the [uniprot.cross_ref.regexp_match.ids](https://github.com/johnne/transporters/blob/master/data/uniprot.cross_ref.regexp_match.ids) file. 
+Next, go to http://www.uniprot.org/uploadlists/ and upload the [uniprot.cross_ref.regexp_match.ids](https://github.com/johnne/transporters/blob/master/data/uniprot.cross_ref.regexp_match.ids) file.  
+Choose to map From 'UniProktKB AC/ID' To 'GI number' and download the resulting [mapping table](https://github.com/johnne/transporters/blob/master/data/uniprot.AC2GI.tab).
