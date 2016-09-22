@@ -15,8 +15,13 @@ Extract entries with previously identified protein families:
 
     egrep "$transporter_families" data/uniprot.cross_ref.tab > data/uniprot.cross_ref.regexp_match.tab
 
+Now we're ready to merge protein family annotations based on the cross-reference table. For this we will use the [merge_annotations.py](https://github.com/johnne/transporters/blob/master/scripts/merge_annotations.py) script. Some broadly defined protein families (like [PF00005](http://pfam.xfam.org/family/PF00005)) can cause too many protein families to be merged into a single group. To avoid this, the script has the `--edgecount` flag which will only allow a certain number of outgoing edges from a protein family to other families. All protein families with a higher number of outgoing edges will be ignored by the script. The default value is 6.
+
+    python scripts/merge_annotations.py -i data/uniprot.cross_ref.tab 
+
 # Protein family correlations
-A [correlation matrix](data/families.corr.tab) for all transport-related protein families (COG, PFAM and TIGRFAM) was also produced based on data from 37 samples collected from March to December in 2012 at the Linnaeus Microbial Observatory (LMO), 10 km east of Öland, in the central Baltic Sea. [Hugerth et al. 2015](http://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0834-7)
+A [correlation matrix](data/families.corr.tab) for all transport-related protein families (COG, PFAM and TIGRFAM) was also produced based on data from 37 samples collected from March to December in 2012 at the Linnaeus Microbial Observatory (LMO), 10 km east of Öland, in the central Baltic Sea ([Hugerth et al. 2015](http://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0834-7)).  
+This table can be used to only 
 
 
 
