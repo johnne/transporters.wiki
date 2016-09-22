@@ -41,3 +41,7 @@ First create a file containing the ids to map:
 
 Next, go to http://www.uniprot.org/uploadlists/ and upload the [uniprot.cross_ref.regexp_match.ids](https://github.com/johnne/transporters/blob/master/data/uniprot.cross_ref.regexp_match.ids) file.  
 Choose to map From 'UniProktKB AC/ID' To 'GI number' and download the resulting [mapping table](https://github.com/johnne/transporters/blob/master/data/uniprot.AC2GI.tab).
+
+Now GI numbers in the operon predictions can be converted to protein families:
+
+    python scripts/gene_operons_to_fams.py -g data/uniprot.AC2GI.tab -f data/uniprot.cross_ref.regexp_match.tab -o data/operons.gz > data/operons.cross_ref.tab
