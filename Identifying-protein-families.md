@@ -26,4 +26,7 @@ The COG database can be accessed directly using [print_cog_db.py](https://github
 
     python scripts/print_cog_db.py | egrep $regexp > data/regexp-match_COG.tab
 
+
+***
+
 See [Merging protein families](Merging-protein-families) on how to use these files to merge families based on co-occurrence.
