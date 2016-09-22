@@ -11,7 +11,7 @@ The regular expression is:
     cat *.HMM | gzip -c > data/Tigrfam.gz
     rm TIGR*.HMM
 
-The downloaded data can be printed in a more light-weight form suitable for `grep`:
+The downloaded data can be printed in a more light-weight form suitable for `grep` by using the [print_hmm_db.py](https://github.com/johnne/transporters/blob/master/scripts/print_hmm_db.py) script:
 
     python scripts/print_hmm_db.py data/Pfam-A.gz
     python scripts/print_hmm_db.py data/Tigrfam.gz
