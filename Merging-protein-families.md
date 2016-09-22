@@ -4,7 +4,7 @@ First store all identified protein families from [previous steps](Identifying-pr
 
     transporter_families=`cut -f1 data/regexp_match_*.tab | tr '\n' '|' | sed 's/|$//g'`
 
-# Download Uniprot cross-reference table
+# Uniprot cross-reference table
 1. Use [this Uniprot cross-reference table](http://www.uniprot.org/uniprot/?query=*&fil=reviewed%3Ayes) to obtain information on protein family annotations for **reviewed** entries. 
 2. Click the 'Columns' button above the results and make sure to check the 'eggNOG' (under 'Phylogenomic') and 'Pfam' and 'TIGRFAMs' (under 'Family and domain') boxes. Then click 'Save'.
 3. Then click the 'Download' button above the results to download all entries.
@@ -26,6 +26,8 @@ This table can be used to further restrict the merging of protein families by on
 
     python scripts/merge_annotations.py -i data/uniprot.cross_ref.regexp_match.tab -c data/families.corr.tab --corrmin 0.5
 
+# Operon predictions
+[OperonDB](http://operondb.cbcb.umd.edu/cgi-bin/operondb/operons.cgi) is a database for predicted sets of co-transcribed genes, so called **operons**. The full set of predicted operons can be downloaded from their [FTP server](ftp://ftp.cbcb.umd.edu/pub/data/operondb/).
 
-
-# Using operon predictions
+    curl ftp://ftp.cbcb.umd.edu/pub/data/operondb/operon_predictions.tgz > data/operon_predictions.tgz
+    tar xvf data/operon_predictions.tgz
