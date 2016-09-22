@@ -4,19 +4,24 @@ The regular expression is:
 
     regexp="transport|efflux|uptake|symport|antiport|import|permease|phosphotransferase|export|solute[- ]binding|secretory|secretion|ton|sud"
 
-with  databases were screened for protein families related to transport in cells. 
-The first step is data collection and identification using regular expressions. The second step merges protein families based on the annotation of
-all reviewed entries in [Uniprot](http://www.uniprot.org). That is, if several protein families are annotated on the same protein they are merged into a group.
-Some very broad families that linked to a lot of other families (e.g. the [PF00005](http://pfam.xfam.org/family/PF00005) ABC-transporter family) 
-were ignored (see the --edgecount flag for [merge_annotations.py](scripts/merge_annotations.py)) to avoid too large groups.
-
 # Download and extract the Pfam and Tigrfam databases
     wget -O data/Pfam-A.gz ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz
-    wget -O data/TIGRFAM.tar.gz ftp://ftp.jcvi.org/pub/data/TIGRFAMs/TIGRFAMs_15.0_HMM.tar.gz
-    tar xvf data/TIGRFAM.tar.gz
-    cat *.HMM | gzip -c > data/TIGRFAM.gz
+    wget -O data/Tigrfam.tar.gz ftp://ftp.jcvi.org/pub/data/TIGRFAMs/TIGRFAMs_15.0_HMM.tar.gz
+    tar xvf data/Tigrfam.tar.gz
+    cat *.HMM | gzip -c > data/Tigrfam.gz
     rm TIGR*.HMM
 
-# Access the COG database  
-The COG database was accessed directly using [print_cog_db.py](https://github.com/johnne/transporters/blob/master/scripts/print_cog_db.py). 
+The downloaded data can be printed in a more light-weight form suitable for `grep`:
 
+    python scripts/print_hmm_db.py data/Pfam-A.gz
+    python scripts/print_hmm_db.py data/Tigrfam.gz
+
+Find protein families using the regular expression:
+
+    python scripts/print_hmm_db.py data/Pfam-A.gz | egrep $regexp > data/regexp-match_Pfam.tab
+    python scripts/print_hmm_db.py data/TIGRFAM.gz | egrep $regexp > data/regexp-match_Tigrfam.tab
+
+# Access the COG database  
+The COG database can be accessed directly using [print_cog_db.py](https://github.com/johnne/transporters/blob/master/scripts/print_cog_db.py). 
+
+    python scripts/print_cog_db.py | egrep $regexp > data/regexp-match_COG.tab
