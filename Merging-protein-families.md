@@ -21,7 +21,10 @@ Now we're ready to merge protein family annotations based on the cross-reference
 
 # Protein family correlations
 A [correlation matrix](data/families.corr.tab) for all transport-related protein families (COG, PFAM and TIGRFAM) was also produced based on data from 37 samples collected from March to December in 2012 at the Linnaeus Microbial Observatory (LMO), 10 km east of Öland, in the central Baltic Sea ([Hugerth et al. 2015](http://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0834-7)).  
-This table can be used to only 
+
+This table can be used to further restrict the merging of protein families by only allowing it for families with a high enough correlation (modified using the `--corrmin` flag). This does not affect the grouping of families with missing correlation values.
+
+    python scripts/merge_annotations.py -i data/uniprot.cross_ref.regexp_match.tab -c data/families.corr.tab --corrmin 0.5
 
 
 
