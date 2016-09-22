@@ -45,3 +45,44 @@ Choose to map From 'UniProktKB AC/ID' To 'GI number' and download the resulting 
 Now GI numbers in the operon predictions can be converted to protein families:
 
     python scripts/gene_operons_to_fams.py -g data/uniprot.AC2GI.tab -f data/uniprot.cross_ref.regexp_match.tab -o data/operons.gz > data/operons.cross_ref.tab
+
+The resulting file [operons.cross_ref.tab](https://github.com/johnne/transporters/blob/master/data/operons.cross_ref.tab) can be used with the [merge_annotations.py](https://github.com/johnne/transporters/blob/master/scripts/merge_annotations.py) script as shown previously using the Uniprot cross-reference table:
+
+    python scripts/merge_annotations.py -i data/operons.cross_ref.tab 2>/dev/null
+
+# Combining Uniprot and OperonDB cross-references
+## The direct approach
+Here we treat both the Uniprot and OperonDB cross-references equally and simply concatenate the input files:
+
+    python scripts/merge_annotations.py -i <(cat data/uniprot.cross_ref.regexp_match.tab data/operons.cross_ref.tab) -f <(cut -f1 data/regexp-match_*) 2>/dev/null
+
+Note that with the `-f` flag we are limiting the protein families to those identified in the COG, Pfam and Tigrfam databases.
+
+## The indirect approach
+Here, we rely primarily on the Uniprot cross-reference table to define [transporter groups](https://github.com/johnne/transporters/blob/master/data/transporters.merged.tab) from the protein families. 
+
+    python scripts/merge_annotations.py -i data/uniprot.cross_ref.regexp_match.tab -f <(cut -f1 data/regexp-match_*) -c data/families.corr.tab >data/transporters.merged.tab 2>/dev/null
+
+The OperonDB predictions are then used with the defined transporter groups to generate a predicted set of co-transcribed transporters (as opposed to co-transcribed genes):
+
+    python scripts/fam2trans_crossref.py -t data/transporters.merged.tab -f data/operons.cross_ref.tab > data/operons.cross_ref.transp.tab
+
+Store transporters predicted within and outside of operons separately:
+
+    operon_trans=`egrep -o "T[0-9]+" data/operons.cross_ref.transp.tab | sort -u | tr '\n' '|' | sed 's/|$//g'`
+    remain_trans=`cut -f1 data/transporters.merged.tab | egrep -w -v $operon_trans`
+
+Then add remaining transporters to the operon transporter cross ref
+
+    for t in $remain_trans ; do echo -e "1\t$t"; done >> data/operons.cross_ref.transp.tab
+
+As for the protein families, a [correlation matrix for transporters](https://github.com/johnne/transporters/blob/master/data/transporters.corr.tab) in the same time-series ([Hugerth et al 2015](http://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0834-7))
+was calculated and used together with operon predictions to further merge transporters, however using a higher correlation coefficient cutoff of 0.9:
+
+        python scripts/merge_annotations.py -i data/operons.cross_ref.transp.tab --corrmin 0.9 -c data/transporters.corr.tab | sed 's/^T/Tr/g' > data/operons.cross_ref.transp.merged.tab 2>/dev/null
+
+Finally, translate merged transporter back to individual families:
+    
+    python scripts/trans2fam.py -t data/transporters.merged.tab -r data/operons.cross_ref.transp.merged.tab > data/transporters.merged.refined.tab
+
+The resulting file [transporters.merged.refined.tab](https://github.com/johnne/transporters/blob/master/data/transporters.merged.refined.tab) has been manually curated. Check the [version history](https://github.com/johnne/transporters/commits/master/data/transporters.merged.refined.tab) for the file to see details.
