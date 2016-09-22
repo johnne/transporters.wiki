@@ -1,8 +1,8 @@
 Welcome to the transporters wiki!
 
-This repository contains code used to identify protein families involved in transport of molecules across cell membranes and to further group such protein families that belong to the same transporter.
+Transporters can consist of several subunits (e.g. the [ABC-transporter](https://en.wikipedia.org/wiki/ATP-binding_cassette_transporter)), each of which may belong to a different protein family. Therefore it can be difficult to know what family to use when analyzing transporters in annotated datasets. In addition, choosing a protein family database (e.g. COG, Pfam, Tigrfam) can also be tricky since there is a certain amount of unique and redundant information in the defined protein families. 
 
-Since transporters are often made up of several subunits (e.g. the [ABC-transporter](https://en.wikipedia.org/wiki/ATP-binding_cassette_transporter)), each of which may belong to different protein families, it is of interest to identify all protein families that make up the transporter. This will help both with the detection and quantification of transporters in gene sequencing projects.
+This repository aims to alleviate these problems by identifying protein families of interest in multiple databases and then grouping these families based on their annotated co-occurrence in protein coding genes and gene operons, thus creating groups of protein families that belong to the same transporter. Scripts for quantifying the defined transporter 'groups' are also included as are various other miscellaneous tools such as analysis of transporter gene neighbors in assemblies.
 
 To identify and group protein families by transporter see:  
 1. [Identify protein families](Identifying-protein-families)  
