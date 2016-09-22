@@ -6,4 +6,4 @@ Since transporters are often made up of several subunits (e.g. the [ABC-transpor
 
 To identify and group protein families by transporter see:  
 1. [Identify protein families](Identifying-protein-families)  
-2. [Merge protein families](Merge protein families)
+2. [Merge protein families](Merge-protein-families)
