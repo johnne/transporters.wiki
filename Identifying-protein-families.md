@@ -14,5 +14,5 @@ were ignored (see the --edgecount flag for [merge_annotations.py](scripts/merge_
     rm TIGR*.HMM
 
 # Access the COG database  
-The COG database was accessed directly using [print_cog_db.py](scripts/print_cog_db.py).
+The COG database was accessed directly using [print_cog_db.py](https://github.com/johnne/transporters/scripts/print_cog_db.py).
 
