@@ -7,3 +7,7 @@ Since transporters are often made up of several subunits (e.g. the [ABC-transpor
 To identify and group protein families by transporter see:  
 1. [Identify protein families](Identifying-protein-families)  
 2. [Merge protein families](Merging-protein-families)
+
+To use the transport definitions for your dataset see:  
+1. [Quantifying transporters](Quantifying-transporters)  
+2. [Identifying transporter neighboring genes](Identify-neighbors)
