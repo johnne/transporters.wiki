@@ -15,7 +15,7 @@ Extract entries with previously identified protein families:
 
     egrep "$transporter_families" data/uniprot.cross_ref.tab > data/uniprot.cross_ref.regexp_match.tab
 
-Now we're ready to merge protein family annotations based on the cross-reference table. For this we will use the [merge_annotations.py](https://github.com/johnne/transporters/blob/master/scripts/merge_annotations.py) script. Some broadly defined protein families (like [PF00005](http://pfam.xfam.org/family/PF00005)) can cause too many protein families to be merged into a single group. To avoid this, the script has the `--edgecount` flag which will only allow a certain number of outgoing edges from a protein family to other families. All protein families with a higher number of outgoing edges will be ignored by the script. The default value is 6.
+Now we're ready to merge protein family annotations based on the cross-reference table. For this we will use the [merge_annotations.py](https://github.com/johnne/transporters/blob/master/scripts/merge_annotations.py) script. Some broadly defined protein families (like [PF00005](http://pfam.xfam.org/family/PF00005)) can cause too many protein families to be merged into a single group. To avoid this, the script has the `--edgecount` flag which will only allow a certain number of outgoing edges from a protein family to other families. All protein families with a higher number of outgoing edges will be ignored by the script (and printed to stderr together with the number of outgoing edges). The default value is 6.
 
     python scripts/merge_annotations.py -i data/uniprot.cross_ref.regexp_match.tab 
 
@@ -31,3 +31,12 @@ This table can be used to further restrict the merging of protein families by on
 
     curl ftp://ftp.cbcb.umd.edu/pub/data/operondb/operon_predictions.tgz > data/operon_predictions.tgz
     tar xvf data/operon_predictions.tgz
+    cat prediction/*.operons | gzip > data/operons.gz
+    rm -r prediction data/operon_predictions.tgz
+
+These operon predictions contain protein GI numbers. To convert GI numbers to protein families you will first need a table mapping UniProt accessions to NCBI GI numbers.  
+First create a file containing the ids to map:
+
+    cut -f1 data/uniprot.cross_ref.regexp_match.tab > data/uniprot.cross_ref.regexp_match.ids
+
+Next, go to http://www.uniprot.org/uploadlists/ and upload the [uniprot.cross_ref.regexp_match.ids](https://github.com/johnne/transporters/blob/master/data/uniprot.cross_ref.regexp_match.ids) file. 
