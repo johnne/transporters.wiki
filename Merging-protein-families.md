@@ -16,8 +16,7 @@ Extract entries with previously identified protein families:
     egrep "$transporter_families" data/uniprot.cross_ref.tab > data/uniprot.cross_ref.regexp_match.tab
 
 # Protein family correlations
-A [correlation matrix](data/families.corr.tab) for all transport-related protein families (COG, PFAM and TIGRFAM) identified in a time-series of 
-37 surface water samples collected from March to December in 2012 at the Linnaeus Microbial Observatory (LMO), 10 km east of Öland, in the central Baltic Sea. [Hugerth et al. 2015](http://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0834-7)
+A [correlation matrix](data/families.corr.tab) for all transport-related protein families (COG, PFAM and TIGRFAM) was also produced based on data from 37 samples collected from March to December in 2012 at the Linnaeus Microbial Observatory (LMO), 10 km east of Öland, in the central Baltic Sea. [Hugerth et al. 2015](http://genomebiology.biomedcentral.com/articles/10.1186/s13059-015-0834-7)
 
 
 
