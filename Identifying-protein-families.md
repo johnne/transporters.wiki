@@ -5,8 +5,8 @@ The regular expression is:
     regexp="transport|efflux|uptake|symport|antiport|import|permease|phosphotransferase|export|solute[- ]binding|secretory|secretion|ton|sud"
 
 # Download and extract the Pfam and Tigrfam databases
-    wget -O data/Pfam-A.gz ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz
-    wget -O data/Tigrfam.tar.gz ftp://ftp.jcvi.org/pub/data/TIGRFAMs/TIGRFAMs_15.0_HMM.tar.gz
+    curl ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz > data/Pfam-A.gz
+    curl ftp://ftp.jcvi.org/pub/data/TIGRFAMs/TIGRFAMs_15.0_HMM.tar.gz > data/Tigrfam.tar.gz
     tar xvf data/Tigrfam.tar.gz
     cat *.HMM | gzip -c > data/Tigrfam.gz
     rm TIGR*.HMM
