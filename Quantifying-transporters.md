@@ -6,3 +6,5 @@ To use your transporters definitions for quantification you will need the follow
 Run the script to calculate transporter abundance in your data
 
     python scripts/calculate_transporter_abundance.py -t data/transporters.merged.refined.tab -c examples/coverage.tab -a examples/annotations.tab -v -o examples/transporter_coverage.tab --orftable examples/orf2trans.tab
+
+The transporters are made up of groups of protein families and each protein family is quantified by summing the coverage values for all ORFs annotated with the family. A representative protein family is then chosen from the transporter group and acts as a proxy for the coverage of the transporter. By default the protein family with the highest average across the samples in the coverage file is chosen as a representative but you have the option to select the one with the highest maximum value instead by running the script with `--method max`.
