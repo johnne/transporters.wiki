@@ -11,5 +11,5 @@ To identify and group protein families by transporter see:
 [2. Merge protein families](2. Merging-protein-families)
 
 To use the transport definitions for your dataset see:  
-3. [Quantifying transporters](Quantifying-transporters)  
-4. [Identifying transporter neighboring genes](Identify-neighbors)
+- [Quantifying transporters](Quantifying-transporters)  
+- [Identifying transporter neighboring genes](Identify-neighbors)
