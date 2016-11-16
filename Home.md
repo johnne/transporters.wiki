@@ -8,8 +8,8 @@ Scripts for quantifying the defined transporter 'groups' are also included as ar
 
 To identify and group protein families by transporter see:  
 [1. Identify protein families](1. Identifying-protein-families)  
-[2. Merge protein families](Merging-protein-families)
+[2. Merge protein families](2. Merging-protein-families)
 
 To use the transport definitions for your dataset see:  
-[3. Quantifying transporters](Quantifying-transporters)  
-[4. [Identifying transporter neighboring genes](Identify-neighbors)
+3. [Quantifying transporters](Quantifying-transporters)  
+4. [Identifying transporter neighboring genes](Identify-neighbors)
