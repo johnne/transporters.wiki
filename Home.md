@@ -7,9 +7,9 @@ This repository aims to alleviate these problems by identifying protein families
 Scripts for quantifying the defined transporter 'groups' are also included as are various other miscellaneous tools such as analysis of transporter gene neighbors in assemblies.
 
 To identify and group protein families by transporter see:  
-1. [Identify protein families](Identifying-protein-families)  
-2. [Merge protein families](Merging-protein-families)
+[1. Identify protein families](1. Identifying-protein-families)  
+[2. Merge protein families](Merging-protein-families)
 
 To use the transport definitions for your dataset see:  
-1. [Quantifying transporters](Quantifying-transporters)  
-2. [Identifying transporter neighboring genes](Identify-neighbors)
+[3. Quantifying transporters](Quantifying-transporters)  
+[4. [Identifying transporter neighboring genes](Identify-neighbors)
